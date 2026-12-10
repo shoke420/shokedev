@@ -1,7 +1,7 @@
 
-/* ========================================
-   SHOKE DEV — MAIN STYLESHEET
-======================================== */
+/* =========================================
+   SHOKE DEV — COMPLETE RESPONSIVE STYLESHEET
+========================================= */
 
 /* 1. DESIGN FOUNDATION */
 
@@ -71,10 +71,10 @@ section {
 }
 
 .section {
+  width: 100%;
   max-width: var(--max-width);
-  margin: auto;
+  margin: 0 auto;
 }
-
 
 /* 2. SHARED SECTION STYLES */
 
@@ -107,7 +107,6 @@ section {
   margin-bottom: 12px;
 }
 
-
 /* 3. HEADER AND NAVIGATION */
 
 .site-header {
@@ -120,11 +119,11 @@ section {
 }
 
 .navbar {
+  width: 100%;
   max-width: var(--max-width);
   min-height: 78px;
   padding: 0 24px;
   margin: auto;
-
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -160,7 +159,6 @@ section {
   white-space: nowrap;
 }
 
-
 /* 4. BUTTONS */
 
 .button {
@@ -168,20 +166,14 @@ section {
   align-items: center;
   justify-content: center;
   gap: 8px;
-
   min-height: 48px;
   padding: 12px 23px;
-
   border: 1px solid transparent;
   border-radius: 9px;
-
   font-size: 0.9rem;
   font-weight: 800;
-
   cursor: pointer;
-  transition:
-    transform 0.25s ease,
-    background 0.25s ease,
+  transition: transform 0.25s ease, background 0.25s ease,
     box-shadow 0.25s ease;
 }
 
@@ -211,20 +203,18 @@ section {
   color: var(--blue);
 }
 
-
 /* 5. HERO SECTION */
 
 .hero {
   position: relative;
+  width: 100%;
   max-width: none;
   min-height: 620px;
   padding: 100px max(24px, calc((100% - var(--max-width)) / 2));
-
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   align-items: center;
   gap: 50px;
-
   overflow: hidden;
   background: linear-gradient(120deg, var(--pale), #fff 75%);
 }
@@ -239,14 +229,11 @@ section {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-
   padding: 8px 14px;
   margin-bottom: 25px;
-
   color: var(--blue);
   background: rgba(11, 79, 209, 0.08);
   border-radius: 50px;
-
   font-size: 0.78rem;
   font-weight: 800;
 }
@@ -310,7 +297,6 @@ section {
   background: rgba(255, 183, 3, 0.08);
 }
 
-
 /* 6. HERO GLASS ARTWORK */
 
 .hero-visual {
@@ -325,10 +311,8 @@ section {
   position: relative;
   width: 320px;
   height: 320px;
-
   display: grid;
   place-items: center;
-
   animation: scene-float 7s ease-in-out infinite;
 }
 
@@ -337,18 +321,15 @@ section {
   width: 170px;
   height: 170px;
   border-radius: 35%;
-
   background: linear-gradient(
     135deg,
     rgba(11, 79, 209, 0.8),
     rgba(10, 31, 68, 0.95)
   );
-
   box-shadow:
     inset 10px 10px 25px rgba(255, 255, 255, 0.3),
     inset -10px -10px 25px rgba(0, 0, 0, 0.2),
     0 25px 60px rgba(11, 79, 209, 0.25);
-
   transform: rotate(-25deg);
 }
 
@@ -356,10 +337,8 @@ section {
   position: absolute;
   width: 250px;
   height: 250px;
-
   border: 2px solid rgba(11, 79, 209, 0.25);
   border-radius: 50%;
-
   transform: rotateX(65deg) rotateZ(-25deg);
 }
 
@@ -367,10 +346,8 @@ section {
   position: absolute;
   width: 280px;
   height: 280px;
-
   border: 1px solid rgba(11, 79, 209, 0.2);
   border-radius: 50%;
-
   transform: rotateY(65deg) rotateX(15deg);
 }
 
@@ -378,45 +355,46 @@ section {
   position: absolute;
   top: 45px;
   right: 30px;
-
   width: 22px;
   height: 22px;
   border-radius: 50%;
-
   background: var(--gold);
   box-shadow: 0 0 25px rgba(255, 183, 3, 0.6);
 }
-
 
 /* 7. ABOUT SECTION */
 
 .about-layout {
   display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   align-items: start;
   gap: 65px;
 }
 
+/* Profile picture: no blue panel, no sticky positioning */
+
 .about-image {
-  position: sticky;
-  top: 110px;
-  min-height: 380px;
-
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
   display: flex;
-  flex-direction: column;
   justify-content: center;
-  align-items: center;
-
-  padding: 20px;
-  background: var(--pale);
-  border-radius: var(--radius);
-  overflow: hidden;
+  align-items: flex-start;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  overflow: visible;
 }
 
 .about-image img {
   display: block;
   width: 100%;
-  max-height: 440px;
+  max-width: 420px;
+  height: auto;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: center top;
   border-radius: 12px;
@@ -427,6 +405,10 @@ section {
   text-align: center;
   font-size: 0.85rem;
   margin-top: 12px;
+}
+
+.about-content {
+  min-width: 0;
 }
 
 .about-content h3 {
@@ -457,13 +439,10 @@ section {
   display: inline-block;
   padding: 12px 20px;
   margin: 5px 0 22px !important;
-
   color: var(--navy) !important;
   background: rgba(255, 183, 3, 0.17);
-
   border-left: 4px solid var(--gold);
   border-radius: 5px;
-
   font-size: 1.1rem !important;
   font-weight: 800;
   letter-spacing: 2px;
@@ -491,13 +470,10 @@ section {
   color: var(--blue);
   background: var(--pale);
   border-radius: 7px;
-
   font-size: 0.8rem;
   font-weight: 800;
-
   animation: up 0.5s both;
 }
-
 
 /* 8. SERVICES AND PROJECT CARDS */
 
@@ -508,14 +484,12 @@ section {
 }
 
 .card {
+  min-width: 0;
   padding: 30px;
   background: var(--white);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease,
+  transition: transform 0.3s ease, box-shadow 0.3s ease,
     border-color 0.3s ease;
 }
 
@@ -550,8 +524,8 @@ section {
 }
 
 .services {
-  background: linear-gradient(180deg, var(--white), var(--pale));
   max-width: none;
+  background: linear-gradient(180deg, var(--white), var(--pale));
 }
 
 .services > * {
@@ -564,7 +538,6 @@ section {
   max-width: var(--max-width);
   padding: 30px;
   margin: 45px auto 0;
-
   background: var(--white);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -577,16 +550,16 @@ section {
 
 #promises {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
   list-style: none;
 }
 
 #promises li {
+  position: relative;
+  padding-left: 23px;
   color: var(--muted);
   font-size: 0.9rem;
-  padding-left: 23px;
-  position: relative;
 }
 
 #promises li::before {
@@ -596,7 +569,6 @@ section {
   color: var(--blue);
   font-weight: 800;
 }
-
 
 /* 9. PROJECTS */
 
@@ -618,10 +590,8 @@ section {
 }
 
 #projects .card .button {
-  margin-top: auto;
   margin-top: 20px;
 }
-
 
 /* 10. PROJECT GALLERY */
 
@@ -630,14 +600,11 @@ dialog {
   max-height: 90vh;
   margin: auto;
   padding: 30px;
-
   color: var(--text);
   background: var(--white);
-
   border: none;
   border-radius: 18px;
   box-shadow: 0 30px 100px rgba(0, 0, 0, 0.25);
-
   overflow-y: auto;
 }
 
@@ -662,12 +629,10 @@ dialog::backdrop {
 #close {
   width: 40px;
   height: 40px;
-
   color: var(--navy);
   background: var(--pale);
   border: none;
   border-radius: 50%;
-
   font-size: 1.5rem;
   cursor: pointer;
 }
@@ -697,11 +662,9 @@ dialog::backdrop {
   width: 85px;
   height: 65px;
   padding: 3px;
-
   background: var(--white);
   border: 1px solid var(--border);
   border-radius: 7px;
-
   cursor: pointer;
   overflow: hidden;
 }
@@ -730,7 +693,6 @@ dialog::backdrop {
   color: var(--navy);
 }
 
-
 /* 11. PROCESS SECTION */
 
 .process {
@@ -748,24 +710,21 @@ dialog::backdrop {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 18px;
-
   list-style: none;
   counter-reset: process;
 }
 
 #steps li {
   position: relative;
+  min-width: 0;
   min-height: 150px;
   padding: 25px 18px;
-
   color: var(--navy);
   background: var(--white);
   border: 1px solid var(--border);
   border-radius: 12px;
-
   font-size: 0.9rem;
   font-weight: 700;
-
   counter-increment: process;
 }
 
@@ -778,7 +737,6 @@ dialog::backdrop {
   margin-bottom: 15px;
 }
 
-
 /* 12. TESTIMONIALS */
 
 .reviews {
@@ -788,7 +746,6 @@ dialog::backdrop {
 #reviewList .card {
   border-left: 4px solid var(--gold);
 }
-
 
 /* 13. FAQ SECTION */
 
@@ -813,7 +770,6 @@ dialog::backdrop {
   background: var(--white);
   border: 1px solid var(--border);
   border-radius: 10px;
-
   transition: border-color 0.25s ease;
 }
 
@@ -824,11 +780,9 @@ dialog::backdrop {
 #questions summary {
   position: relative;
   padding-right: 25px;
-
   color: var(--navy);
   font-size: 0.95rem;
   font-weight: 800;
-
   cursor: pointer;
   list-style: none;
 }
@@ -842,7 +796,6 @@ dialog::backdrop {
   position: absolute;
   right: 0;
   top: -4px;
-
   color: var(--blue);
   font-size: 1.4rem;
 }
@@ -856,7 +809,6 @@ dialog::backdrop {
   font-size: 0.9rem;
   margin-top: 15px;
 }
-
 
 /* 14. CONTACT SECTION */
 
@@ -891,6 +843,7 @@ dialog::backdrop {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
 }
 
 .form-group label {
@@ -910,17 +863,12 @@ dialog::backdrop {
   width: 100%;
   min-height: 50px;
   padding: 13px 15px;
-
   color: var(--navy);
   background: var(--white);
-
   border: 1px solid var(--border);
   border-radius: 8px;
-
   outline: none;
-  transition:
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .form-group textarea {
@@ -960,7 +908,6 @@ dialog::backdrop {
   grid-column: 1 / -1;
 }
 
-
 /* 15. FOOTER */
 
 .site-footer {
@@ -972,11 +919,9 @@ dialog::backdrop {
 .footer-content {
   max-width: var(--max-width);
   margin: auto;
-
   display: grid;
   grid-template-columns: 1.5fr 1fr 1fr;
   gap: 50px;
-
   padding-bottom: 45px;
 }
 
@@ -1023,19 +968,16 @@ dialog::backdrop {
   max-width: var(--max-width);
   padding-top: 22px;
   margin: auto;
-
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-
   border-top: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .footer-bottom p {
   font-size: 0.75rem;
 }
-
 
 /* 16. BACK TO TOP */
 
@@ -1044,27 +986,21 @@ dialog::backdrop {
   right: 25px;
   bottom: 25px;
   z-index: 90;
-
   width: 45px;
   height: 45px;
-
   display: grid;
   place-items: center;
-
   color: var(--white);
   background: var(--blue);
   border-radius: 50%;
-
   font-size: 1.3rem;
   box-shadow: var(--shadow);
-
   transition: transform 0.25s ease;
 }
 
 #top:hover {
   transform: translateY(-5px);
 }
-
 
 /* 17. ANIMATIONS */
 
@@ -1073,7 +1009,6 @@ dialog::backdrop {
     opacity: 0;
     transform: translateY(15px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
@@ -1084,7 +1019,6 @@ dialog::backdrop {
   0%, 100% {
     transform: translateY(0);
   }
-
   50% {
     transform: translateY(-12px);
   }
@@ -1094,21 +1028,17 @@ dialog::backdrop {
   0%, 100% {
     transform: translateY(0) rotate(0deg);
   }
-
   50% {
     transform: translateY(-15px) rotate(3deg);
   }
 }
-
 
 /* Scroll reveal */
 
 .reveal > * {
   opacity: 0;
   transform: translateY(25px);
-  transition:
-    opacity 0.7s ease,
-    transform 0.7s ease;
+  transition: opacity 0.7s ease, transform 0.7s ease;
 }
 
 .reveal.seen > * {
@@ -1124,17 +1054,15 @@ dialog::backdrop {
   transition-delay: 0.2s;
 }
 
-
 /* 18. TABLET RESPONSIVENESS */
 
 @media (max-width: 850px) {
-
   section {
     padding: 80px 22px;
   }
 
   .hero {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     text-align: center;
     padding: 85px 25px;
   }
@@ -1161,26 +1089,30 @@ dialog::backdrop {
   }
 
   .about-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 40px;
   }
 
   .about-image {
-  position: sticky;
-  top: 110px;
-  min-height: 380px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 0;
-  background: transparent;
-  border-radius: 0;
-  overflow: visible;
-}
+    position: relative;
+    top: auto;
+    width: 100%;
+    min-height: 0;
+    padding: 0;
+    margin: 0 auto;
+    background: transparent;
+    overflow: visible;
+  }
+
+  .about-image img {
+    width: min(100%, 380px);
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
 
   #steps {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   #steps li:last-child {
@@ -1190,13 +1122,15 @@ dialog::backdrop {
   .footer-content {
     gap: 30px;
   }
-
 }
-
 
 /* 19. MOBILE RESPONSIVENESS */
 
 @media (max-width: 600px) {
+  body {
+    width: 100%;
+    overflow-x: hidden;
+  }
 
   section {
     padding: 65px 18px;
@@ -1272,7 +1206,7 @@ dialog::backdrop {
   }
 
   .grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .card {
@@ -1280,7 +1214,7 @@ dialog::backdrop {
   }
 
   #promises {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .promises-area {
@@ -1288,7 +1222,7 @@ dialog::backdrop {
   }
 
   #steps {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   #steps li,
@@ -1297,12 +1231,50 @@ dialog::backdrop {
     min-height: auto;
   }
 
+  /* Profile image on small screens */
+
+  .about-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+
   .about-image {
-    min-height: 280px;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    position: relative;
+    top: auto;
+    padding: 0;
+    margin: 0 auto;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  .about-image img {
+    display: block;
+    width: min(100%, 320px);
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center top;
+    margin: 0 auto;
+    border-radius: 12px;
+  }
+
+  .about-content {
+    width: 100%;
+    min-width: 0;
   }
 
   .about-content h3 {
     font-size: 1.55rem;
+  }
+
+  .about-content p {
+    overflow-wrap: break-word;
   }
 
   .contact-content {
@@ -1310,7 +1282,7 @@ dialog::backdrop {
   }
 
   #form {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .form-group:nth-child(7),
@@ -1324,7 +1296,7 @@ dialog::backdrop {
   }
 
   .footer-content {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 35px;
   }
 
@@ -1342,13 +1314,40 @@ dialog::backdrop {
     font-size: 1.15rem;
   }
 
+  #top {
+    right: 16px;
+    bottom: 16px;
+  }
 }
 
+/* 20. EXTRA SMALL PHONES */
 
-/* 20. ACCESSIBILITY: REDUCED MOTION */
+@media (max-width: 380px) {
+  section {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .about-image img {
+    width: min(100%, 280px);
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .nav-links {
+    gap: 9px;
+  }
+
+  .nav-links a {
+    font-size: 0.7rem;
+  }
+}
+
+/* 21. ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
-
   *,
   *::before,
   *::after {
@@ -1357,5 +1356,4 @@ dialog::backdrop {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-
 }
