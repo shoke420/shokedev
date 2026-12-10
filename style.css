@@ -1166,14 +1166,18 @@ dialog::backdrop {
   }
 
   .about-image {
-    position: relative;
-    top: auto;
-    max-width: 450px;
-    width: 100%;
-    margin: auto;
-   min-height: 380px;
-   height: 480px;
-  }
+  position: sticky;
+  top: 110px;
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  overflow: visible;
+}
 
   #steps {
     grid-template-columns: repeat(2, 1fr);
